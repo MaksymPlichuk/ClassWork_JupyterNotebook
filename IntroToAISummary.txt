@@ -9,7 +9,7 @@
                                                                                 
                                                                                 
 ---------------------------------------------- 	
-01_Intro to AI Jupiter Notebook
+01_Intro to AI Jupyter Notebook
 
 AI VS ML
 
@@ -25,7 +25,7 @@ Logistic Regression
 
 
 
-Jupiter Notebook	--	сережлвище для створення коду моделей
+Jupyter Notebook	--	сережлвище для створення коду моделей
 
 python --version
 py -m venv .venv
@@ -51,6 +51,30 @@ print("Shape", myArray.shape) #Розмір масиву
 print("ndim", myArray.ndim) #Кількість вимірів у масиві
 print("dtype", myArray.dtype) #тип даних у елементах
 print("size", myArray.size) #кількість усіх елементів
+
+
+np.random.randint(0, 51, size=20) — генерує рандомний масив розміром 20 з [0, 50].
+np.argmax(arr) — повертає індекс першої появи максимального елемента.
+
+main_diag = np.diag(matrix)  # Отримання головної діагоналі
+modified_matrix = np.tril(matrix)  # Обнулення елементів строго вище головної діагоналі
+										(Lower triangle) залишає елементи на головній діагоналі та нижче неї, а всі елементи строго вище діагоналі замінює на 0
+
+
+Метод reshape() у NumPy вимагає, щоб загальна кількість елементів у матриці залишалася незмінною
+
+		//відсортувати по зростанню
+matrix = np.arange(1, total_elements + 1).reshape(rows, cols)
+
+
+np.arange(1, total_elements + 1) 		— генерує послідовність від 1 до total_elements.
+np.reshape(new_rows, new_cols)			 — переформатовує матрицю за умови, що загальна кількість елементів (new_rows * new_cols) збігається з початковою.
+np.concatenate((arr1, arr2)) 				— з'єднує два масиви
+np.count_nonzero(modified_arr == 0) 		— підраховує кількість елементів, що дорівнюють 0.
+
+
+row_sums = matrix.sum(axis=1)  # по рядкам
+col_maxs = matrix.max(axis=0)  # по стовпцям
 
 ---------------------------------------------- 	
 03_pandas
@@ -97,4 +121,13 @@ print()
 Matplotlib	--	бібліотека для побудови графіків
 
 ---------------------------------------------- 	
-05_
+05_Supervised Learning
+
+---------------------------------------------- 	
+06_Supervised Learning
+
+---------------------------------------------- 	
+07_Polynom
+
+---------------------------------------------- 	
+08_Pytorch
