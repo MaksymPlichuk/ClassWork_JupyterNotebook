@@ -81,7 +81,7 @@ col_maxs = matrix.max(axis=0)  # по стовпцям
 
 Pandas — бібліотека Python для роботи з таблицями, CSV/Excel-файлами, базами даних, часовими рядами та наборами даних для машинного навчання
 
-
+```
 	python --version
 	py -m venv .venv
 	
@@ -91,6 +91,19 @@ Pandas — бібліотека Python для роботи з таблицями
 	pip install pandas
 	
 	py main.py
+```
+
+Дві основні структури: Series та DataFrame
+
+	prices = pd.Series([1500, 700, 8000, 2500])		--колонка
+	
+	df = pd.DataFrame({								--таблиця
+			"name": ["Anna", "Ivan", "Oleh"],
+			"age": [19, 21, 18],
+			"city": ["Lviv", "Kyiv", "Lviv"]
+		})
+	
+	
 
 			//згенерує 10 днів від 2024-01-01
 sales_data = {'Дата': pd.date_range(start='2024-01-01', periods=10, freq='D'),
@@ -115,11 +128,168 @@ print()
 Головна різниця: NumPy — для числових масивів і математичних обчислень, Pandas — для таблиць і аналізу даних. 
  Pandas значною мірою використовує NumPy під капотом.
  
+ 
+ df_clients = pd.DataFrame({
+    "ID": [1, 2, 3, 4, 5],
+    "Name": ["Andrew", "Helen", "Max", "Irene", "Taras"],
+    "City": ["Lviv", "Kyiv", "Kharkiv", "Dnipro", "Odesa"]
+})
+
+df_orders = pd.DataFrame({
+    "Customer ID": [1, 2, 1, 3, 5, 2],
+    "Order": ["Laptop", "Monitor", "Mouse", "Keyboard", "Headphones", "Webcam"],
+    "Cost": [32000, 11500, 1400, 3200, 4500, 2800]
+})
+
+print("Clients table:\n", df_clients)
+print("\nOrders table:\n", df_orders)
+
+merged_df = pd.merge(   #Об'єднання таблиць за id
+    df_clients,
+    df_orders,
+    left_on="ID",
+    right_on="Customer ID",
+    how="left"
+)
+
+result_df = (			//групування за певним проперті
+    merged_df.groupby(["ID", "Name", "City"], as_index=False)["Cost"]
+    .sum()
+    .rename(columns={"Cost": "Total Cost"})
+)
+ 
+ 
+	
+Створення та робота з файлами
+
+• pd.DataFrame() — створює таблицю (DataFrame) зі словника Python.
+• to_csv() — зберігає таблицю у файл формату CSV. Параметр index=False прибирає запис номерів рядків.
+• pd.read_csv() — зчитує дані з CSV-файлу в таблицю.
+
+Перегляд та сортування даних
+
+• head(n) — повертає перші n рядків таблиці (у коді — перші 10).
+• sort_values() — сортує таблицю за значеннями вказаного стовпця. Параметр ascending=True сортує за зростанням, а False — за спаданням.
+• rename() — перейменовує стовпці або індекси таблиці.
+
+Статистика та обчислення
+
+• mean() — обчислює середнє арифметичне значення.
+• sum() — знаходить суму всіх значень.
+• max() та min() — знаходять найбільше та найменше значення відповідно.
+• idxmax() — повертає індекс (назву) рядка, у якому знаходиться максимальне значення.
+• value_counts() — підраховує, скільки разів зустрічається кожне унікальне значення у стовпці.
+
+Групування та об'єднання таблиць
+
+• groupby() — групує дані за одним або кількома стовпцями для подальших обчислень (наприклад, суми чи середнього для кожної групи).
+• pd.merge() — об'єднує дві різні таблиці за спільним ключем (аналог JOIN у SQL).
+ 
 ---------------------------------------------- 	
 04_Matplotlib
 
 Matplotlib	--	бібліотека для побудови графіків
 
+	## Використання статистика
+	```
+	python --version
+	py -m venv .venv
+	
+	.venv\Scripts\activate.bat
+	python.exe -m pip install --upgrade pip
+	pip install numpy
+	pip install pandas
+	pip install scipy
+	pip install matplotlib
+	
+	py main.py
+	
+	```
+
+import matplotlib.pyplot as plt
+
+
+	months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug"]
+	planned_sales = [120, 135, 150, 145, 160, 175, 180, 190]
+	actual_sales = [115, 140, 142, 155, 158, 182, 176, 205]
+	
+	
+	plt.figure(figsize=(9, 5))		--	розмір полотна
+	plt.plot(months, planned_sales, marker="o", linestyle="--", color="steelblue", label="Planned Sales")	--графік по точкам planned_sales
+	plt.plot(months, actual_sales, marker="s", linestyle="-", color="darkorange", label="Actual Sales")
+	
+	легенда
+		plt.title("Planned vs Actual Monthly Sales")
+		plt.xlabel("Month")
+		plt.ylabel("Sales (thousand USD)")
+		plt.legend()
+		plt.grid(True, linestyle=":", alpha=0.6)
+	
+	
+	plt.show()	--	Відображення графіка
+
+
+                        #окіл       відхилення від околу кі-сть чисел
+group_a = np.random.normal(loc=78, scale=8, size=30)
+
+
+plt.boxplot(data) приймає список масивів і для кожного будує «ящик з вусами»: медіану (лінія всередині), міжквартильний розмах 25%–75% (сам прямокутник), мінімум/максимум та викиди.
+
+plt.xticks([1, 2, 3], [...]) — прив'язує текстові назви груп до числових позицій ящиків на осі X.
+
+
+     #будує сам графік розподілу для data   #patch_artist вмикає можливість заливати внутрішню область     #словник налаштувань стилю
+plt.boxplot(data, patch_artist=True, boxprops=dict(facecolor="lightgreen", color="darkgreen"))
+
+
+plt.plot(dates, temperature, marker="o", color="crimson", label="Temperature (°C)")
+	marker="o" — позначає кожне значення температури заповненим кружечком
+	marker="^" — позначає кожне значення вологості трикутником, спрямованим вершиною вгору.
+		Інші  варіанти — "s" (квадрат), "*" (зірочка), "D" (ромб) або "x" (хрестик).
+		
+plt.xticks(rotation=45)
+	• повертає підписи дат під кутом 45 градусів.
+
+
+plt.tight_layout() — автоматично коригує відступи фігури, щоб повернуті підписи не обрізалися по нижньому краю вікна.
+
+
+
+plt.fill_between(hours, server_load, alpha=0.25) — заповнює простір між кривою значень та нульовою лінією осі X; параметр alpha задає напівпрозорість заливки.
+plt.xticks(hours) — примусово відображає кожну годину від 0 до 23 на осі X замість автоматичного кроку через 5 годин.
+
+
+fig, axes = plt.subplots(2, 2, figsize=(11, 7))	--	розмір всього полотна з графіків (11, 7) у матриці axes (2,2) 
+
+plt.savefig("task4.png", dpi=300, bbox_inches="tight")
+
+
+
+• plt.subplots() — створює фігуру (fig) та сітку окремих підграфіків (axes) для побудови дашборду.
+• plt.tight_layout() — автоматично вирівнює відступи між елементами, щоб підписи не накладалися один на одного.
+
+Побудова різних типів графіків
+
+• plt.plot() / ax.plot() — будує лінійний графік за координатами X та Y.
+• plt.hist() — будує гістограму частот для відображення розподілу числових даних.
+• plt.boxplot() — створює діаграму розмаху («ящик з вусами») для порівняння розподілу в різних групах.
+• plt.fill_between() — зафарбовує область під лінією графіка для візуального акценту.
+• ax.bar() — будує стовпчикову діаграму.
+• plt.axvline() — проводить вертикальну опорну лінію через увесь графік (у коді позначає середній вік).
+
+Оформлення, підписи та збереження
+
+• plt.title() / ax.set_title() — додає заголовок до конкретного графіка.
+• fig.suptitle() — додає спільний головний заголовок для всього дашборду.
+• plt.xlabel() / plt.ylabel() (та їхні аналоги set_xlabel() / set_ylabel()) — задають текстові підписи для горизонтальної та вертикальної осей.
+• plt.xticks() — налаштовує поділки, текстові мітки або кут нахилу підписів на осі X.
+• plt.ylim() — встановлює мінімальну та максимальну межу відображення для осі Y.
+• plt.legend() — виводить легенду з поясненням кольорів та маркерів ліній.
+• plt.grid() — вмикає координатну сітку на фоні графіка.
+• plt.savefig() / fig.savefig() — зберігає побудований графік у графічний файл (зверніть увагу, що у Task 6 fig.savefig("task6.png") стоїть після plt.show(), тому цей останній файл збережеться порожнім, якщо не підняти рядок вище).
+• plt.show() — відкриває вікно з готовим графіком на екрані.
+
+https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.plot.html
 ---------------------------------------------- 	
 05_Supervised Learning
 
