@@ -1,0 +1,36 @@
+Дерева рішень, ансамблі та класифікація Decision TreeRegressor(max_depth i = 4 random_state=42); RandomForestRegressor(n_estimators i = 100 random_state=42).
+Завдання 1
+Побудуйте дерево рішень і перевірте, наскільки добре воно передбачає ціни на житло.
+	Завантажте датасет California Housing.
+	Використовуйте ознаки Мedinc, HouseAge, AveRooms, AveBedrms.
+	Розділіть дані на train/test (80/20, random_state=42).
+	Навчіть модель Decision TreeRegressor(max_depth=4, random_state=42).
+	Обчисліть 2 на тестовій вибірці.
+
+Завдання 2
+Порівняйте якість передбачень одного дерева й ансамблю дерев.
+	Використовуйте ті самі дані й ознаки.
+	Навчіть:
+		Ο DecisionTreeRegressor(max_depth=4, random_state=42);
+		RandomForestRegressor(n_estimators=100, random_state=42).
+	Обчисліть R2 на тестовій вибірці.
+	Оформіть результат у таблиці:
+
+Завдання 3
+Побудуйте модель градієнтного бустингу і порівняйте її з результатами випадкового лісу:
+	Використовуйте ті самі дані (California Housing).
+	Навчіть	модель: XGBRegressor(n_estimators=200, learning_rate=0.1, max_depth=5,random_state=42).
+
+	Обчисліть R2 на тестовій вибірці.
+	Порівняйте результат із Random Forest із Завдання 2.
+
+Завдання 4
+Спробуйте розв'язати задачу класифікації на основі цін на житло:
+	Використовуйте California Housing.
+	Перетворіть цільову змінну на бінарну:
+		• клас 1, якщо ціна вища за медіану,
+		• клас 0, якщо ціна нижча або дорівнює медіані.
+		Для цього обчисліть пр.median (у) і створіть у class = (y > median_price).astype (int).
+	Розділіть дані на train/test (80/20, random_state=42).
+	Навчіть модель Logistic Regression (max_iter=1000).
+	Побудуйте confusion matrix і виведіть Accuracy, Precision, Recall, F1.
